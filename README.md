@@ -1,37 +1,30 @@
-# Claude Accounts for Rex
+# rex-claude-accounts
 
-A Rex plugin that starts Claude Code in a new pane, logged in to the account
-you pick. Panes with different accounts run at the same time.
-
-## Use
-
-In a pane, press `ctrl+alt+shift+c`, or run **Claude Code: Start With
-Account…** from the command palette. Pick an account. Claude Code opens to the
-right, in the same directory. The pane has the account's name as its label.
-
-A script can skip the question:
-
-```sh
-rex do claude_accounts_start account=Main20X
-```
-
-## How it works
-
-The accounts come from `~/.claude-accounts/accounts.json`, the list that the
-Claude Accounts menu bar app keeps. Each account is a config folder.
-
-The plugin starts `claude` with `CLAUDE_SECURESTORAGE_CONFIG_DIR` set to the
-folder. Claude Code then uses the Keychain item
-`Claude Code-credentials-<first 8 hex digits of sha256(folder)>`. For
-`~/.claude` the variable is empty, which selects the plain
-`Claude Code-credentials` item. Each running session keeps its own login, and
-a token refresh writes back to that session's item only. Settings, skills and
-history stay shared in `~/.claude`.
+A [Rex](https://www.superlogical.com/rex/docs) plugin. Press `ctrl+alt+shift+c`,
+pick an account, and Claude Code opens in a new pane, logged in to that account.
+Panes with different accounts run at the same time.
 
 ## Install
 
-Requires Rex API revision 17 or later and [rexd](https://github.com/tornikegomareli/rexd).
-
 ```sh
-rexd install ./rex-claude-accounts
+rexd install tornikegomareli/rex-claude-accounts
 ```
+
+## Accounts
+
+List them in `~/.claude-accounts/accounts.json`. Each account is a folder.
+
+```json
+[
+  { "name": "Personal", "configDir": "/Users/you/.claude" },
+  { "name": "Work", "configDir": "/Users/you/.claude-work" }
+]
+```
+
+To log in to an account, start it with the plugin and run `/login` once.
+
+## How it works
+
+The plugin runs `claude` with `CLAUDE_SECURESTORAGE_CONFIG_DIR` set to the
+account's folder. Claude Code keeps one Keychain login per folder. Settings,
+skills and history stay shared in `~/.claude`.
