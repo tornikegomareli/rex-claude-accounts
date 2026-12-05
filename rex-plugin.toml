@@ -1,0 +1,7 @@
+id = "tornikegomareli.claude-accounts"
+name = "Claude Accounts"
+version = "0.1.0"
+description = "Start Claude Code in a new pane, logged in to the account you pick."
+rex_api = 17
+
+config = "rex/config.lua"
